@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block meta %}
+    <title>{% trans "Enjoy Rackets" %}</title>
+    <meta name="description" content="{% trans 'Shop for tennis, table tennis, padel and beach tennis, badminton, squash and pickleball. Free delivery for orders over 4 000 UAH!' %}">
+{% endblock meta %}
+{% block style %}
+{% load static %}
+    <link rel="stylesheet" href="{% static 'styles/index.css' %}">
+{% endblock %}
+{% block content %}
+    <main>
+        {% for category in categories %}
+            <div>
+                <a href="{% url 'category.get_absolute_url' %}">
+                    <img src="{{ category.image }}" alt="{{ category.name }}">
+                    <h2>{{ category.name }}</h2>
+                </a>
+            </div>
+        {% endfor %}
+    </main>
+{% endblock %}
+
+
+

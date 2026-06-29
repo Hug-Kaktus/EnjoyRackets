@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block meta %}
+    <title>{% translate 'My Reviews' %}</title>
+    <meta name="description" content="{% translate 'Your reviews about products in this shop.' %}">
+{% endblock meta %}
+{% block style %}
+{% load static %}
+    <link rel="stylesheet" href="{% static 'styles/account/reviews.css' %}">
+{% endblock %}
+{% block content %}
+    <main>
+    </main>
+{% endblock %}

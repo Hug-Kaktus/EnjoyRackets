@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block meta %}
+    <title>{% trans "My Orders" %}</title>
+    <meta name="description" content="{% trans 'Your orders.' %}">
+{% endblock meta %}
+{% block style %}
+{% load static %}
+    <link rel="stylesheet" href="{% static 'styles/account/orders.css' %}">
+{% endblock %}
+{% block content %}
+    <main></main>
+{% endblock %}
+
+

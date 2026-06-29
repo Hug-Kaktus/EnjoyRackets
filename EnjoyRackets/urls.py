@@ -16,13 +16,18 @@ Including another URLconf
 """
 from django.conf import settings
 from django.conf.urls.static import static
+from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('shop.urls')),
 ]
+
+urlpatterns += i18n_patterns(
+    path('', include('shop.urls')),
+    path("accounts/", include("allauth.urls")),
+)
 
 # Only serve media files locally during development
 if settings.DEBUG:

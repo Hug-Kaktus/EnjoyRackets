@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block style %}
+{% load static %}
+    <link rel="stylesheet" href="{% static 'styles/products/category.css' %}">
+{% endblock %}
+{% block content %}
+    <main>
+        <h1>{{ category.title }}</h1>
+        {% for subcategory in subcategories %}
+            <div>
+                <h2>{{ subcategory.title }}</h2>
+                <img src="{{ subcategory.image }}" alt="{{ subcategory.title }}">
+            </div>
+        {% endfor %}
+    </main>
+{% endblock %}

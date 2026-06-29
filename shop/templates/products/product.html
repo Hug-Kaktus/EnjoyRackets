@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block style %}
+{% load static %}
+    <link rel="stylesheet" href="{% static 'styles/products/product.css' %}">
+{% endblock %}
+{% block content %}
+    <main>
+        <h1>{{ product.title }}</h1>
+        <img src="{{ product.image }}" alt="{{ product.title }}">
+        <div id="properties-table">
+            {% for property in properties %}
+                <div class="properties-row">
+                    <span>property.name</span>
+                    <span>property.value</span>
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+        <div>
+            {{ product.description }}
+        </div>
+    </main>
+    <section>
+        {% for review in reviews %}
+            <div class="review">
+                <p>{{ review.client.first_name }} {{ review.client.last_name }}</p>
+                <p>
+                    {% for i in review.stars %}
+                        <span class="star">star_icon</span>
+                    {% endfor %}
+                </p>
+                <p>{{ review.contents }}</p>
+            </div>
+        {% endfor %}
+    </section>
+{% endblock %}
+

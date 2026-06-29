@@ -1,0 +1,9 @@
+.left-column {
+    width: 4rem;
+    transition: width, 0.5s, ease;
+}
+
+.left-column.active {
+    transition: width, 0.5s, ease;
+    width: 40rem;
+}

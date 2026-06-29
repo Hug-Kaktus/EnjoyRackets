@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block meta %}
+    <title>{% trans "My Account" %}</title>
+    <meta name="description" content="{% trans 'Your account' %}">
+{% endblock meta %}
+{% block style %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles/account/account.css' %}">
+{% endblock %}
+{% block content %}
+    <div id="left-column">
+        <div>
+            <span>arrow_right</span>
+        </div>
+        <div>
+            {{ l10n.personal_info }}
+        </div>
+        <div>
+            {{ l10n.orders }}
+        </div>
+        <div>
+            {{ l10n.reviews }}
+        </div>
+        <div>
+            {{ l10n.watchlist }}
+        </div>
+    </div>
+    <main>
+        <h1>{{ client.first_name }} {{ client.last_name }}</h1>
+    </main>
+{% endblock %}
