@@ -33,9 +33,6 @@
             </div>
             <div id="search-div">
                 <input id="search" type="text" name="search" placeholder="{% trans 'Search' %}">
-                <button id="search-button" type="submit">
-                    <span class="material-symbols-outlined">search</span>
-                </button>
             </div>
             <div class="centered-row">
                 <span class="phone-header">+380 66 872 88 57</span>
@@ -85,8 +82,7 @@
         </div>
         <div class="footer-column">
             <p class="footer-column-heading">{% trans "Information" %}</p>
-            <p><a href="{% url 'information_payment' %}">{% trans "Payment" %}</a></p>
-            <p><a href="{% url 'information_shipment' %}">{% trans "Shipment" %}</a></p>
+            <p><a href="{% url 'payment_shipment' %}">{% trans "Shipment and Payment" %}</a></p>
         </div>
         <div class="footer-column">
             <p class="footer-column-heading">{% trans "Account" %}</p>

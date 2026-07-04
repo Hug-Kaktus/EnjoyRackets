@@ -11,10 +11,10 @@
 {% block content %}
     <main>
         {% for category in categories %}
-            <div>
-                <a href="{% url 'category.get_absolute_url' %}">
-                    <img src="{{ category.image }}" alt="{{ category.name }}">
-                    <h2>{{ category.name }}</h2>
+            <div class="category">
+                <a href="{{ category.get_absolute_url }}">
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                    <h2>{% trans "{{ category.name }}" %}</h2>
                 </a>
             </div>
         {% endfor %}

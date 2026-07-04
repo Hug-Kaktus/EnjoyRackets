@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
-import os
+from django.utils.translation import gettext_lazy as _
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -45,8 +45,8 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     # Google
     "allauth.socialaccount.providers.google",
-
-    'shop',
+    "parler",
+    "shop",
 ]
 
 MIDDLEWARE = [
@@ -122,7 +122,6 @@ AUTHENTICATION_BACKENDS = (
 
 LANGUAGE_CODE = 'en-us'
 
-from django.utils.translation import gettext_lazy as _
 LANGUAGES = [
     ('uk', _("Ukrainian")),
     ('en', _("English")),
@@ -135,6 +134,16 @@ USE_I18N = True
 
 USE_TZ = True
 
+PARLER_LANGUAGES = {
+    None: (
+        {"code": "en"},
+        {"code": "uk"},
+    ),
+    "default": {
+        "fallbacks": ["en"],
+        "hide_untranslated": False,
+    }
+}
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/

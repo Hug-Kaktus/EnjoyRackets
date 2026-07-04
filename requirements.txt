@@ -3,4 +3,4 @@ pillow==12.2.*
 requests==2.34.*
 jwt==1.4.*
 django-allauth==65.18.*
-stripe==15.3.*
+django-parler==2.4.*

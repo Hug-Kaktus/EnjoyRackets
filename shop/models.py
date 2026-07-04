@@ -1,24 +1,37 @@
 from django.db import models
 from django.urls import reverse
+from parler.models import TranslatableModel, TranslatedFields
 
 
 class Manufacturer(models.Model):
     name = models.CharField(max_length=255)
-    image = models.ImageField(upload_to='products/')
+    image = models.ImageField(upload_to='manufacturers/')
 
 
-class Category(models.Model):
-    name = models.CharField(max_length=128)
+class Category(TranslatableModel):
+    translations = TranslatedFields(
+        name=models.CharField(max_length=128),
+    )
+
     slug = models.SlugField(unique=True)
-    parent = models.ForeignKey('self', null=True, blank=True,
-                               on_delete=models.CASCADE, related_name="child_categories")
+    parent = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="child_categories",
+    )
+    image = models.ImageField(upload_to="categories/")
 
     def get_absolute_url(self):
         return reverse("category", kwargs={"slug": self.slug})
 
 
-class Product(models.Model):
-    name = models.CharField(max_length=255)
+class Product(TranslatableModel):
+    translations = TranslatedFields(
+        name=models.CharField(max_length=255),
+        description=models.TextField(),
+    )
     slug = models.SlugField(unique=True)
     article = models.IntegerField(unique=True)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="items")
@@ -26,20 +39,24 @@ class Product(models.Model):
     price = models.IntegerField()
     sale = models.IntegerField()
     fake_sale = models.IntegerField()
-    description = models.TextField()
     available = models.BooleanField(default=True)
+    image = models.ImageField(upload_to='products/')
 
     def get_absolute_url(self):
         return reverse("category", kwargs={"slug": self.slug})
 
 
-class Property(models.Model):
-    name = models.CharField(max_length=255)
+class Property(TranslatableModel):
+    translations = TranslatedFields(
+        name=models.CharField(max_length=255)
+    )
 
 
-class PropertyValue(models.Model):
+class PropertyValue(TranslatableModel):
+    translations = TranslatedFields(
+        name=models.CharField(max_length=128)
+    )
     property = models.ForeignKey(Property, on_delete=models.CASCADE, related_name="values")
-    name = models.CharField(max_length=128)
 
 
 class ProductProperty(models.Model):
