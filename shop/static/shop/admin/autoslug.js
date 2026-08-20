@@ -1,13 +1,15 @@
 (function($) {
-    $(document).ready(function() {
+    $(function() {
         const nameInput = $("#id_name");
         const slugInput = $("#id_slug");
 
-        if (!nameInput.length || !slugInput.length)
-            return;
+        const originalSlug = slugInput.val();
 
-        nameInput.on("keyup change", function() {
-            if (slugInput.val() === "") {
+        const params = new URLSearchParams(window.location.search);
+        const isEnglish = params.get("language") === "en" || params.get("language") === null;
+
+        nameInput.on("input", function() {
+            if (isEnglish) {
                 slugInput.val(URLify(nameInput.val(), 255));
             }
         });

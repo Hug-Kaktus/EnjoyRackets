@@ -4,3 +4,5 @@ requests==2.34.*
 jwt==1.4.*
 django-allauth==65.18.*
 django-parler==2.4.*
+pillow
+pillow-avif-plugin

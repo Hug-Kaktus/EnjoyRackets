@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block meta %}
     <title>{% trans "Partnership" %}</title>
     <meta name="description" content="{% trans 'Partnership with shop.' %}">
@@ -8,7 +9,21 @@
     <link rel="stylesheet" href="{% static 'styles/information/partnership.css' %}">
 {% endblock %}
 {% block content %}
-    <main></main>
+    <main>
+        <h1 class="double-l-box">{% trans "Will you be our partner?" %}</h1>
+        <p>{% trans "We are the official distributor of Yonex, Victor, ProKennex, Adidas, Bullpadel, Decathlon, Cartri, NOX, Butterfly, DHS and other leading global brands in the field of racket sports. We offer favorable terms of cooperation for coaches, sports clubs and stores." %}</p>
+        <form>
+            <label for="name">{% trans "Your full name" %}</label>
+            <input id="name" type="text" name="name">
+            <label for="email">{% trans "Contact email" %}</label>
+            <input id="email" type="email" name="name">
+            <label for="phone">{% trans "Contact phone" %}</label>
+            <input id="phone" type="text" name="name">
+            <label for="additional-information">{% trans "Your offer" %}</label>
+            <textarea id="additional-information" rows="10" cols="40"></textarea>
+            <button type="submit">{% trans "Send" %}</button>
+        </form>
+    </main>
 {% endblock %}
 
 

@@ -120,7 +120,7 @@ AUTHENTICATION_BACKENDS = (
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
 
 LANGUAGES = [
     ('uk', _("Ukrainian")),
@@ -135,7 +135,7 @@ USE_I18N = True
 USE_TZ = True
 
 PARLER_LANGUAGES = {
-    None: (
+    1: (
         {"code": "en"},
         {"code": "uk"},
     ),
@@ -145,6 +145,10 @@ PARLER_LANGUAGES = {
     }
 }
 
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
@@ -153,3 +157,143 @@ MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 SITE_ID = 1
+
+NUMBER_OF_DAYS_A_PRODUCT_IS_NEW = 30
+
+COLOR_TABLE = {
+        'white': "rgb(255 255 255)",
+        'black': "rgb(0 0 0)",
+        'white/red': "",
+        'yellow': "rgb(242 229 14)",
+        'lavender blue': "rgb(133 164 251)",
+        'violet': "rgb(221 179 253)",
+        'amber': "rgb(251 242 216)",
+        'orange': "rgb(255 165 0)",
+        'royal blue': "rgb(32 81 230)",
+        'red': "rgb(220 8 8)",
+        'blue': "rgb(36 128 230)",
+        'metallic white': "rgb(225 225 225)",
+        'neon pink': "rgb(255 16 166)",
+        'light pink': "rgb(255 182 193)",
+        'ruby red': "rgb(155 17 30)",
+        'flash yellow': "rgb(236 255 0)",
+        'graphite': "rgb(56 56 56)",
+        'silver gray': "rgb(230 231 228)",
+        'sax': "rgb(57, 105, 117)",
+        'magenta': "rgb(234 57 168)",
+        'natural': "",
+        'dark navy': "rgb(27 27 92)",
+        'indigo marine': "rgb(41 32 123)",
+        'slate black': "rgb(81 76 76)",
+        'blue bolt': "",
+        'olive bronze': "rgb(118 106 16)",
+        'nougat': "",
+        'cloud': "",
+        'neptune': "",
+        'flash orange': "rgb(255 167 32)",
+        'fresh lime': "rgb(204 231 116)",
+        'steel green': "",
+        'grayish beige': "rgb(227 223 219)",
+        'olive green': "rgb(110 167 124)",
+        'ice beige': "rgb(245 245 220)",
+        'light yellow': "rgb(252 231 73)",  # not by reference
+        'ice gray': "rgb(228 238 240)",  # not by reference
+        'navy blue': "rgb(58 58 110)",
+        'cyber orange': "rgb(237 120 18)",
+        'ice blue': "rgb(212 237 236)",
+        'pale lilac': "rgb(210 195 223)",
+        'wine red': "rgb(207 73 96)",
+        'dusk purple': "rgb(118 87 143)",
+        'green': "rgb(107 220 169)",
+        'citrus green': "rgb(165 222 103)",
+        'pink': "rgb(248 145 215)",
+        'assorted colors': "",
+        'french pink': "rgb(244 228 233)",
+        'blast blue': "rgb(58 115 231)",
+        'slate': "rgb(116 114 114)",
+        'baltic': "rgb(148 173 184)",
+        'grayish pearl': "",
+        'cool white': "rgb(248 249 250)",
+        'pearl rose': "rgb(231 172 207)",
+        'dune': "rgb(234 216 171)",
+        'sage': "rgb(117 127 115)",
+        'denim': "rgb(75 98 129)",
+        'grape': "rgb(106 83 125)",
+        'clear mint': "rgb(172 236 235)",
+        'khaki beige': "rgb(186 166 115)",
+        'pearl red': "rgb(250 70 52)",
+        'blue green': "rgb(13 152 186)",
+        'white/deep blue': "",
+        'black/green': "",
+        'light gray': "rgb(230 230 230)",
+        'dark gray': "rgb(75 75 75)",
+        'high orange': "rgb(250 119 13)",
+        'lightning yellow': "rgb(250 240 77)",
+        'deep green': "rgb(72 105 91)",
+        'dark olive': "rgb(63 84 61)",
+        'midnight purple': "rgb(58 6 78)",
+        'silver/sky blue': "",
+        'kurenai': "rgb(160 38 30)",
+        'silver/black': "",
+        'gray yellow': "",
+        'black/blue': "",
+        'blue/red': "",
+        'turquoise/yellow': "",
+        'black/bright red': "",
+        'white/black': "",
+        'dark red': "rgb(166 58 9)",
+        'turquoise': "rgb(29 184 195)",
+        'lime': "rgb(171 230 15)",
+        'cyan': "rgb(0 255 255)",
+        'white/mint': "",
+        'white tiger': "",
+        'cherry sunburst': "rgb(197 34 51)",
+        'pale green': "rgb(215 228 220)",
+        'granite green': "rgb(155 197 179)",
+        'warm yellow': "rgb(240 221 45)",
+        'pale blue': "rgb(222 248 255)",
+        'navy wake': "rgb(65 100 159)",
+        'light beige': "rgb(247 241 232)",
+        'orange/white': "",
+        'white/light blue': "",
+        'purple': "rgb(156 135 202)",
+        'navy/gold': "",
+        'white/gold': "",
+        'indigo': "rgb(95 65 207)",
+        'flash green': "rgb(176 244 124)",
+        'black/mint': "",
+        'matte white': "rgb(248 248 248)",
+        'clear blue': "rgb(8 180 251)",
+        'white/purple': "rgb(203 189 214)",
+        'peppermint': "rgb(184 239 207)",
+        'coral red': "rgb(255 64 64)",
+        'ivory': "rgb(253 248 239)",
+        'ink blue': "rgb(0 63 135)",
+        'blueberry': "rgb(87 122 194)",
+        'geranium pink': "rgb(228 73 138)",
+        'pink beige': "rgb(239 208 205)",
+        'indigo blue': "rgb(9 84 165)",
+        'black/white': "",
+        'dark green': "rgb(43 93 85)",
+        'moss beige': "rgb(241 214 196)",
+        'beige': "rgb(234 216 171)",
+        'smoke mint': "rgb(168 195 176)",
+        'graphite navy': "rgb(71 86 144)",
+        'black/lime green': "",
+        'black/yellow': "",
+        'scarlet': "rgb(240 40 40)",
+        'midnight navy': "rgb(69 70 112)",
+        'cobalt blue': "rgb(0 71 171)",
+        'sand beige': "rgb(228 222 204)",
+        'black/silver': "",
+        'smoke blue': "rgb(96 148 202)",
+        'flash red': "rgb(252 13 25)",  # not by reference
+        'sky blue': "rgb(5 247 239)",  # not by reference
+        'lime green': "rgb(38 227 5)",  # not by reference
+        'water green': 'rgb(144 252 247)',  # not by reference
+        'aqua': "rgb(2, 207, 183)",  # not by reference
+        'shine yellow': "",  # not by reference
+        'black/pink': "",  # not by reference
+        'white/lime': "rgb(131 240 7)",  # not by reference
+
+        }

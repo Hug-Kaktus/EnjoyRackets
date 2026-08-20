@@ -1,16 +1,74 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block style %}
 {% load static %}
     <link rel="stylesheet" href="{% static 'styles/products/category.css' %}">
 {% endblock %}
 {% block content %}
     <main>
-        <h1>{{ category.title }}</h1>
-        {% for subcategory in subcategories %}
-            <div>
-                <h2>{{ subcategory.title }}</h2>
-                <img src="{{ subcategory.image }}" alt="{{ subcategory.title }}">
+        <div class="breadcrumb">
+            {% for parent_category in parent_categories %}
+                <span class="breadcrumb-item">
+                    <a href="{{ parent_category.get_absolute_url }}">{{ parent_category.name }}</a>
+                </span>
+            {% endfor %}
+        </div>
+        <h1>{{ category.name }}</h1>
+        {% if subcategories %}
+            <div class="subcategories">
+                {% for subcategory in subcategories %}
+                    <article>
+                        <a href="{{ subcategory.get_absolute_url }}">
+                            <picture>
+                                <source src="{{ subcategory.image.url }}" type="image/avif">
+                                <img src="{{ subcategory.image.url }}" alt="{{ product.product.name }}">
+                            </picture>
+                            <h2>{{ subcategory.name }}</h2>
+                        </a>
+                    </article>
+                {% endfor %}
             </div>
-        {% endfor %}
+        {% endif %}
+        {% if products %}
+            <div class="products">
+                {% for product in products %}
+                    <article>
+                        <a href="product/{{ product.product.slug }}">
+                            <picture>
+                                <source src="{{ product.product.images.all.0.image.url }}" type="image/avif">
+                                <img src="{{ product.product.images.all.0.image.url }}" alt="{{ product.product.name }}">
+                            </picture>
+                            <h4>{{ product.product.name }}</h4>
+                        </a>
+                        {% for option in product.options %}
+                            <div class="option-group">
+                                {% for value in option.values %}
+                                    {% if value.is_color %}
+                                    <input id="{{ value.id }}-{{ product.product.id }}" type="radio" value="{{ value.color_code }}" name="{{ option.name }}-{{ product.product.id }}"></input>
+                                        <label class="swatch" for="{{ value.id }}-{{ product.product.id }}" style="background-color: {{ value.color_code }};"></label>
+                                    {% else %}
+                                        <input id="{{ value.id }}-{{ product.product.id }}" type="radio" value="{{ value.id }}" name="{{ option.name }}-{{ product.product.id }}"></input>
+                                        <label class="option-item" for="{{ value.id }}-{{ product.product.id }}">{{ value.name }}</label>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                        <div class="price-div">
+                            {% if product.is_discounted %}
+                                <p class="price-before-discount"><s>{{ product.price_before_discount }}</s></p>
+                            {% endif %}
+                            <p class="actual-price">{{ product.actual_price }} {% trans "UAH" %}</p>
+                        </div>
+                        <a class="look-at-product" href="product/{{ product.product.slug }}"><span class="material-symbols-outlined">visibility</span></a>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% if not subcategories and not products %}
+            <div class="no-products">
+                <p>{% trans "This category has no products yet." %}</p>
+                <a class="return" href="javascript:history.back()">{% trans "Return" %}</a>
+            </div>
+        {% endif %}
     </main>
 {% endblock %}

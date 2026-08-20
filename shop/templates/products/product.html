@@ -1,14 +1,152 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% block style %}
 {% load static %}
     <link rel="stylesheet" href="{% static 'styles/products/product.css' %}">
 {% endblock %}
 {% block content %}
     <main>
-        <h1>{{ product.title }}</h1>
-        <img src="{{ product.image }}" alt="{{ product.title }}">
-        <div id="properties-table">
-            {% for property in properties %}
+        <div class="breadcrumb">
+            {% for parent_category in parent_categories %}
+                <span class="breadcrumb-item">
+                    <a href="{{ parent_category.get_absolute_url }}">{{ parent_category.name }}</a>
+                </span>
+            {% endfor %}
+        </div>
+        <div id="product-header">
+            <div class="product-gallery">
+                <div class="gallery-thumbnails">
+                    <button id="gallery-prev" class="gallery-nav" type="button" aria-label="Previous image">
+                        &#9650;
+                    </button>
+                    <div class="thumbnail-window">
+                        <div class="thumbnail-list">
+                            {% for product_image in product_images %}
+                                <button
+                                    class="thumbnail {% if forloop.first %}active{% endif %}"
+                                    type="button"
+                                    data-index="{{ forloop.counter0 }}"
+                                    aria-label="Show image {{ forloop.counter }}"
+                                >
+                                <img
+                                    src="{{ product_image.image.url }}"
+                                    alt="{{ product.name }} - image {{ forloop.counter }}"
+                                >
+                                </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <button id="gallery-next" class="gallery-nav" type="button" aria-label="Next image">
+                        &#9660;
+                    </button>
+                </div>
+                <div class="main-image-container">
+                    <img id="main-product-image" src="{{ product_images.0.image.url }}" alt="{{ product.name }}">
+                    <button id="zoom-button" class="zoom-button" type="button" aria-label="Zoom image">
+                        <span class="material-symbols-outlined">expand_content</span>
+                    </button>
+                    <button class="main-nav main-prev" type="button" aria-label="Previous image">
+                        &#10094;
+                    </button>
+                    <button class="main-nav main-next" type="button" aria-label="Next image">
+                        &#10095;
+                    </button>
+                </div>
+            </div>
+            <dialog id="zoom-overlay" class="zoom-overlay">
+                <button id="zoom-close" class="zoom-close" type="button" aria-label="Close zoom">
+                    &times;
+                </button>
+                <button id="zoom-prev" class="zoom-nav zoom-prev" type="button" aria-label="Previous image">
+                    &#10094;
+                </button>
+                <img id="zoomed-image" src="{{ product_images.0.image.url }}" alt="{{ product.name }}">
+                <button id="zoom-next" class="zoom-nav zoom-next" type="button" aria-label="Next image">
+                    &#10095;
+                </button>
+            </dialog>
+            <div id="product-card-right-part">
+                <div>
+                    <h1>{{ product.name }}</h1>
+                    <p id="article">{{ product.article }}</p>
+                </div>
+                <div>
+                    {% if product.available %}
+                        <div class="price-div">
+                            <p class="price-before-discount"><s>{{ price_before_discount }}</s></p>
+                            <p class="actual-price">{{ actual_price }} {% trans "UAH" %}</p>
+                        </div>
+                    {% endif %}
+                    {% if is_shoes %}
+                        <div id="size-table">
+
+                        </div>
+                    {% endif %}
+                    {% for option in options %}
+                        <div class="option-group">
+                            {% for value in option.values %}
+                                {% if value.is_color %}
+                                    <input id="{{ value.id }}" type="radio" value="{{ value.color_code }}"
+                                    name="{{ option.name }}-{{ product.id }}" onclick="toggleRadio(this)"></input>
+                                    <label class="swatch" for="{{ value.id }}"
+                                        style="background-color: {{ value.color_code }};"></label>
+                                {% else %}
+                                    <input id="{{ value.id }}" type="radio" value="{{ value.id }}"
+                                    name="{{ option.name }}-{{ product.id }}"></input>
+                                    <label class="option-item" for="{{ value.id }}">{{ value.name }}</label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    <div>
+                    {% if product.available %}
+                        <p id="in-stock">
+                            <span class="material-symbols-outlined">bucket_check</span>{% trans "In stock" %}
+                        </p>
+                    {% else %}
+                        <p id="not-in-stock">
+                            <span class="material-symbols-outlined">production_quantity_limits</span>{% trans "Not in stock" %}
+                        </p>
+                    {% endif %}
+                    </div>
+                    {% if product.available %}
+                        <div id="buy-controls">
+                            <div>
+                                <button id="minus">&minus;</button>
+                                <input id="quantity" type="number" name="quantity" value="0" min="0">
+                                <button id="plus">+</button>
+                            </div>
+                            <button id="add-to-cart">{% trans "Add to cart" %}</button>
+                            <button id="buy-immediately">{% trans "Buy immediately" %}</button>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div id="navigation">
+            <a href="#properties">{% trans "Properties" %}</a>
+            <a href="#description">{% trans "Description" %}</a>
+            <a href="#reviews">{% trans "Reviews" %} ({{ reviews_number }})</a>
+        </div>
+        <table class="properties">
+            <caption>{% trans "Properties" %}</caption>
+            <tbody>
+                {% for property in product.properties.all %}
+                    <tr>
+                        <td>{{ property.value.property.name }}</td>
+                        <td>{{ property.value.name }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div id="description">
+            <h2>{% trans "Description" %}</h2>
+            <p>
+                {{ product.description }}
+            </p>
+        </div>
+        <div id="properties">
+            {% for property in product.prod.properties %}
                 <div class="properties-row">
                     <span>property.name</span>
                     <span>property.value</span>
@@ -16,11 +154,29 @@
                 <hr>
             {% endfor %}
         </div>
-        <div>
-            {{ product.description }}
-        </div>
     </main>
     <section>
+        <h2>{% trans "Reviews" %}</h2>
+        {% if registered %}
+            <div>
+                <form id="review-form">
+                    <div id="stars">
+                        <span class="material-symbols-outlined star-passive">kid_star</span>
+                        <span class="material-symbols-outlined star-passive">kid_star</span>
+                        <span class="material-symbols-outlined star-passive">kid_star</span>
+                        <span class="material-symbols-outlined star-passive">kid_star</span>
+                        <span class="material-symbols-outlined star-passive">kid_star</span>
+                    </div>
+                    <input type="text" name="content">
+                    <button class="primary-button" type="submit">{% trans "Send review" %}</button>
+                </form>
+            </div>
+        {% else %}
+            <div>
+                <p>{% trans "You have to be authenticated to leave a review." %}</p>
+                <button id="authenticate">{% trans "Authenticate" %}</button>
+            </div>
+        {% endif %}
         {% for review in reviews %}
             <div class="review">
                 <p>{{ review.client.first_name }} {{ review.client.last_name }}</p>
@@ -34,4 +190,193 @@
         {% endfor %}
     </section>
 {% endblock %}
+{% block script %}
+<script>
+    {% if product.available %}
+        const minus = document.getElementById("minus");
+        const plus = document.getElementById("plus");
+        const quantity = document.getElementById("quantity");
+        minus.addEventListener("click", () => {
+            quantity.stepDown();
+        });
 
+        plus.addEventListener("click", () => {
+            quantity.stepUp();
+        });
+    {% endif %}
+    document.addEventListener("DOMContentLoaded", () => {
+        const mainImage = document.getElementById("main-product-image");
+
+        const thumbnails = Array.from(
+            document.querySelectorAll(".thumbnail")
+        );
+
+        const thumbnailList = document.querySelector(".thumbnail-list");
+
+        const mainPrev = document.querySelector(".main-prev");
+        const mainNext = document.querySelector(".main-next");
+
+        const galleryPrev = document.querySelector("#gallery-prev");
+        const galleryNext = document.querySelector("#gallery-next");
+
+        const zoomButton = document.getElementById("zoom-button");
+        const zoomOverlay = document.getElementById("zoom-overlay");
+        const zoomedImage = document.getElementById("zoomed-image");
+
+        const zoomClose = document.getElementById("zoom-close");
+        const zoomPrev = document.getElementById("zoom-prev");
+        const zoomNext = document.getElementById("zoom-next");
+
+        zoomButton.addEventListener("click", () => {
+            zoomOverlay.showModal();
+        });
+
+        const images = thumbnails.map(thumbnail => {
+            return thumbnail.querySelector("img").src;
+        });
+
+        let currentIndex = 0;
+
+        function showImage(index) {
+            if (images.length === 0) {
+                return;
+            }
+
+            currentIndex = (index + images.length) % images.length;
+            mainImage.src = images[currentIndex];
+            zoomedImage.src = images[currentIndex];
+
+            thumbnails.forEach((thumbnail, i) => {
+                thumbnail.classList.toggle("active", i === currentIndex);
+            });
+
+            const thumbnail = thumbnails[currentIndex];
+
+            if (thumbnail) {
+
+                const thumbnailTop = thumbnail.offsetTop;
+                const thumbnailBottom = thumbnailTop + thumbnail.offsetHeight;
+
+                const container = document.querySelector(".thumbnail-window");
+
+                const scrollTop = -getTranslateY(thumbnailList);
+
+                const visibleTop = scrollTop;
+                const visibleBottom = scrollTop + container.clientHeight;
+
+
+                if (thumbnailTop < visibleTop) {
+                    setThumbnailPosition(thumbnailTop);
+                } else if (thumbnailBottom > visibleBottom) {
+                    setThumbnailPosition(thumbnailBottom - container.clientHeight);
+                }
+            }
+        }
+
+
+        function getTranslateY(element) {
+            const transform = window.getComputedStyle(element).transform;
+            if (transform === "none") {
+                return 0;
+            }
+            return new DOMMatrix(transform).m42;
+        }
+
+        function setThumbnailPosition(position) {
+            const container = document.querySelector(
+                ".thumbnail-window"
+            );
+            const listHeight = thumbnailList.scrollHeight;
+            const maxPosition = Math.max(0, listHeight - container.clientHeight);
+            position = Math.max(0, Math.min(position, maxPosition));
+
+            thumbnailList.style.transform =
+                `translateY(-${position}px)`;
+        }
+
+        mainPrev.addEventListener("click", () => {
+            showImage(currentIndex - 1);
+        });
+
+        mainNext.addEventListener("click", () => {
+            showImage(currentIndex + 1);
+        });
+
+        galleryPrev.addEventListener("click", () => {
+
+            const currentPosition = -getTranslateY(thumbnailList);
+
+            setThumbnailPosition(currentPosition - 88);
+        });
+
+        galleryNext.addEventListener("click", () => {
+            const currentPosition = -getTranslateY(thumbnailList);
+
+            setThumbnailPosition(currentPosition + 88);
+        });
+
+        thumbnails.forEach((thumbnail, index) => {
+            thumbnail.addEventListener("click", () => {
+                showImage(index);
+            });
+        });
+
+        zoomButton.addEventListener("click", () => {
+            zoomedImage.src = images[currentIndex];
+            zoomOverlay.classList.add("open");
+            document.body.style.overflow = "hidden";
+        });
+
+        function closeZoom() {
+            zoomOverlay.close();
+            document.body.style.overflow = "";
+        }
+
+        zoomClose.addEventListener("click", closeZoom);
+        zoomPrev.addEventListener("click", () => {
+            showImage(currentIndex - 1);
+            zoomedImage.src = images[currentIndex];
+        });
+
+        zoomNext.addEventListener("click", () => {
+            showImage(currentIndex + 1);
+            zoomedImage.src = images[currentIndex];
+        });
+
+        zoomOverlay.addEventListener("click", event => {
+            if (event.target === zoomOverlay) {
+                closeZoom();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (!zoomOverlay.classList.contains("open")) {
+                return;
+            }
+            if (event.key === "Escape") {
+                closeZoom();
+            }
+            if (event.key === "ArrowLeft") {
+                showImage(currentIndex - 1);
+                zoomedImage.src = images[currentIndex];
+            }
+            if (event.key === "ArrowRight") {
+                showImage(currentIndex + 1);
+                zoomedImage.src = images[currentIndex];
+            }
+        });
+        showImage(0);
+
+    });
+    let lastChecked = null;
+
+    function toggleRadio(radio) {
+        if (lastChecked === radio) {
+            radio.checked = false;
+            lastChecked = null;
+        } else {
+            lastChecked = radio;
+        }
+    }
+</script>
+{% endblock %}

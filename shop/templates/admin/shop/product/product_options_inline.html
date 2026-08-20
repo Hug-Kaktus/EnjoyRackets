@@ -1,0 +1,60 @@
+<div class="inline-group product-options-inline">
+    {{ inline_admin_formset.formset.management_form }}
+    <h2>Product Options</h2>
+
+    {% for option in inline_admin_formset.formset.option_groups %}
+
+        <fieldset
+            class="module aligned product-option-group"
+            data-option-id="{{ option.id }}"
+        >
+
+            <legend>{{ option.name }}</legend>
+
+            {% if option.values|length > 10 %}
+                <input
+                    class="product-option-search"
+                    type="search"
+                    placeholder="Search {{ option.name|lower }}..."
+                    autocomplete="off"
+                >
+            {% endif %}
+
+            <div class="product-option-list">
+
+                {% for value in option.values %}
+
+                    <label
+                        class="option-chip"
+                        data-name="{{ value.name|lower }}"
+                    >
+
+                    <input
+                        type="checkbox"
+                        name="product_option"
+                        value="{{ value.id }}"
+                        {% if value.selected %}checked{% endif %}
+                    >
+
+                        {% if value.color %}
+                            <span
+                                class="color-swatch"
+                                style="background-color: {{ value.color }};"
+                            ></span>
+                        {% endif %}
+
+                        <span>
+                            {{ value.name }}
+                        </span>
+
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+        </fieldset>
+
+    {% endfor %}
+
+</div>

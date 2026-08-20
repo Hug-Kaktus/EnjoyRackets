@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="inline-group product-properties-inline">
+    {{ inline_admin_formset.formset.management_form }}
+    <h2>{% trans "Product Properties" %}</h2>
+    {% for property in inline_admin_formset.formset.properties %}
+        <fieldset class="module aligned product-property-group" data-property-id="{{ property.id }}">
+            <legend>{{ property.name }}</legend>
+        </fieldset>
+    {% endfor %}
+</div>

@@ -1,7 +1,15 @@
 {% load i18n %}
 <!DOCTYPE html>
-<html>
+<html data-theme="light">
     <head>
+        <script>
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme) {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        </script>
+        {% load static %}
+        <title>Enjoy Rackets</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -9,47 +17,75 @@
 
         {% endblock meta %}
 
+        <link rel="icon" href="{% static 'shop/images/logo_48.png' %}" sizes="any">
+
         <link rel="alternate" hreflang="uk" href="http://127.0.0.1:8000/uk{{ request.path|slice:'3:' }}"> <!-- https://enjoyrackets.com/uk -->
         <link rel="alternate" hreflang="en" href="http://127.0.0.1:8000/en{{ request.path|slice:'3:' }}">
         <link rel="alternate" hreflang="x-default" href="http://127.0.0.1:8000/uk{{ request.path|slice:"3:" }}">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Pliant:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
 
-            <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 
-        {% load static %}
         <link rel="stylesheet" href="{% static 'styles/base.css' %}">
         {% block style %}{% endblock %}
     </head>
+    <div class="free-delivery-over-4000">
+        <div>
+            <b>{% trans "Free delivery:" %}</b><span>&nbsp;{% trans "orders over 4000 UAH!" %}</span>
+        </div>
+        <button id="close-free-delivery"><span class="material-symbols-outlined">close_small</span></button>
+    </div>
     <header>
         <nav>
             <div>
                 <a class="centered-row logo" href="{% url 'index' %}">
                     <img src="{% static 'shop/images/logo.png' %}" alt="logo">
-                    <span>ENJOY RACKETS</span>
                 </a>
             </div>
             <div id="search-div">
-                <input id="search" type="text" name="search" placeholder="{% trans 'Search' %}">
+                <input class="desktop" id="search" type="text" name="search" placeholder="{% trans 'Search' %}">
+                <button id="search-button" class="mobile">
+                    <svg width="2rem" height="2rem" viewBox="0 -0.24 28.423 28.423" xmlns="http://www.w3.org/2000/svg">
+                        <path id="Path_215" data-name="Path 215" d="M14.953,2.547A12.643,12.643,0,1,0,27.6,15.19,12.649,12.649,0,0,0,14.953,2.547Zm0,2A10.643,10.643,0,1,1,4.31,15.19,10.648,10.648,0,0,1,14.953,4.547Z" transform="translate(-2.31 -2.547)" fill-rule="evenodd"/>
+                        <path id="Path_216" data-name="Path 216" d="M30.441,28.789l-6.276-6.276a1,1,0,1,0-1.414,1.414L29.027,30.2a1,1,0,1,0,1.414-1.414Z" transform="translate(-2.31 -2.547)" fill-rule="evenodd"/>
+                    </svg>
+                </button>
             </div>
             <div class="centered-row">
-                <span class="phone-header">+380 66 872 88 57</span>
-                <a href="https://t.me/enjoy_rackets">
+                <a href="tel:+380668728857" class="phone-header desktop">+380 66 872 8857</a>
+                <a href="tel:+380668728857" class="phone-header mobile">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="2rem" height="2rem" viewBox="0 0 24 24" fill="none">
+                        <path d="M14.05 6C15.0268 6.19057 15.9244 6.66826 16.6281 7.37194C17.3318 8.07561 17.8095 8.97326 18 9.95M14.05 2C16.0793 2.22544 17.9716 3.13417 19.4163 4.57701C20.8609 6.01984 21.7721 7.91101 22 9.94M18.5 21C9.93959 21 3 14.0604 3 5.5C3 5.11378 3.01413 4.73086 3.04189 4.35173C3.07375 3.91662 3.08968 3.69907 3.2037 3.50103C3.29814 3.33701 3.4655 3.18146 3.63598 3.09925C3.84181 3 4.08188 3 4.56201 3H7.37932C7.78308 3 7.98496 3 8.15802 3.06645C8.31089 3.12515 8.44701 3.22049 8.55442 3.3441C8.67601 3.48403 8.745 3.67376 8.88299 4.05321L10.0491 7.26005C10.2096 7.70153 10.2899 7.92227 10.2763 8.1317C10.2643 8.31637 10.2012 8.49408 10.0942 8.64506C9.97286 8.81628 9.77145 8.93713 9.36863 9.17882L8 10C9.2019 12.6489 11.3501 14.7999 14 16L14.8212 14.6314C15.0629 14.2285 15.1837 14.0271 15.3549 13.9058C15.5059 13.7988 15.6836 13.7357 15.8683 13.7237C16.0777 13.7101 16.2985 13.7904 16.74 13.9509L19.9468 15.117C20.3262 15.255 20.516 15.324 20.6559 15.4456C20.7795 15.553 20.8749 15.6891 20.9335 15.842C21 16.015 21 16.2169 21 16.6207V19.438C21 19.9181 21 20.1582 20.9007 20.364C20.8185 20.5345 20.663 20.7019 20.499 20.7963C20.3009 20.9103 20.0834 20.9262 19.6483 20.9581C19.2691 20.9859 18.8862 21 18.5 21Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a class="telegram-button" href="https://t.me/enjoy_rackets">
                     <svg xmlns="http://www.w3.org/2000/svg" width="2rem" height="2rem" viewBox="0 0 48 48">
-                        <path id="telegram-button" d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"/>
+                        <path d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"/>
                     </svg>
                 </a>
             </div>
+            <div>
+                <button id="cart">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                </button>
+            </div>
             <div class="language-switcher">
                 <a href="/uk{{ request.path|slice:"3:" }}" class="{% if request.LANGUAGE_CODE == 'uk' %}active{% endif %}">
-                    Українська
+                    <img src="{% static 'shop/images/ukraine-flag.png' %}" alt="Choose ukrainian language">
                 </a>
-                |
                 <a href="/en{{ request.path|slice:"3:" }}" class="{% if request.LANGUAGE_CODE == 'en' %}active{% endif %}">
-                    English
+                    <img src="{% static 'shop/images/us-flag.png' %}" alt="Choose english language">
                 </a>
+            </div>
+            <div>
+                {% if authenticated %}
+                    <span class="material-symbols-outlined">account_box</span>
+                {% else %}
+                    <a href="authenticate/"><span class="material-symbols-outlined">account_circle</span></a>
+                {% endif %}
             </div>
             <div>
                 <button id="light-dark">
@@ -58,7 +94,33 @@
             </div>
         </nav>
     </header>
-    <body>{% block content %}{% endblock %}</body>
+    <body>
+        {% block content %}{% endblock %}
+        <section id="sales-and-new">
+            <div>
+                <button id="sales">{% trans "Sales" %}</button>
+                <button id="new">{% trans "New" %}</button>
+            </div>
+            <div id="sales-carousel">
+                {% for sales_item in sales_items %}
+                    <article>
+                        <img src="{{ new_item.image.url }}" alt="{{ new_item.name }}">
+                        <h3>{{ new_item.name }}</h3>
+                        <p>{{ new_item.price }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+            <div id="new-carousel" class="hidden">
+                {% for new_item in new_items %}
+                    <article>
+                        <img src="{{ new_item.image.url }}" alt="{{ new_item.name }}">
+                        <h3>{{ new_item.name }}</h3>
+                        <p>{{ new_item.price }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    </body>
     <footer>
         <div class="rights-reserved">
             {% trans "© Enjoy Rackets 2026. All rights reserved." %}
@@ -66,16 +128,16 @@
         <div class="footer-column">
             <p class="footer-column-heading">{% trans "Contacts" %}</p>
             <p class="centered-row">
-                <span class="phone-footer">+380 66 872 88 57</span>
+                <a class="phone-footer" href="tel:+380668728857">+380 66 872 8857</a>
                 <span>
-                    <a href="https://t.me/enjoy_rackets">
+                    <a class="telegram-button" href="https://t.me/enjoy_rackets">
                         <svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" viewBox="0 0 48 48">
-                            <path id="telegram-button" d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"/>
+                            <path d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z"/>
                         </svg>
                     </a>
                 </span>
             </p>
-            <p>{% trans 'enjoy.rackets@gmail.com' %}</p>
+            <a href="mailto:enjoy.rackets@gmail.com">enjoy.rackets@gmail.com</a>
             <address>
                 <a href="https://www.google.com/maps/place/Enjoy+Rackets/@46.4247456,30.7199843,17z/data=!3m1!4b1!4m6!3m5!1s0x40c6333844b3d933:0xbd18b94aea646f25!8m2!3d46.4247456!4d30.7225592!16s%2Fg%2F11z14_8spn?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D">{% trans "Mykhaila Komarova St, 3а,"%}<br>{% trans "Odesa, Odesa Oblast, 65000" %}</a>
             </address>
@@ -83,6 +145,7 @@
         <div class="footer-column">
             <p class="footer-column-heading">{% trans "Information" %}</p>
             <p><a href="{% url 'payment_shipment' %}">{% trans "Shipment and Payment" %}</a></p>
+            <p><a href="{% url 'partnership' %}">{% trans "Partnership" %}</a></p>
         </div>
         <div class="footer-column">
             <p class="footer-column-heading">{% trans "Account" %}</p>
@@ -97,11 +160,37 @@
             {% endif %}
         </div>
     </footer>
+    <dialog id="cart-overlay">
+        {% for order_item in order_items %}
+            <article>
+                <img src="{{ order_item.image.url }}" alt="{{ order_item.name }}">
+                <h3>{{ order_item.name }}</h3>
+                <div class="quantity-controls">
+                    <button class="minus-in-cart">&minus;</button>
+                    <input class="quantity-in-cart" type="number" name="quantity" value="0" min="0">
+                    <button class="plus-in-cart">+</button>
+                </div>
+                <div>
+                    {{ order_item.price }}
+                </div>
+                <button class="delete"><span class="material-symbols-outlined">delete</span></button>
+            </article>
+        {% endfor %}
+        <div>
+            {% trans "Total: " %}<span id="total-price"></span>
+        </div>
+        <button id="cart-close">{% trans "Close" %}</button>
+    </dialog>
 </html>
 <script>
-    const day_night = document.getElementById("light-dark");
-    day_night.addEventListener("click", (e) => {
-        document.body.classList.toggle("dark-theme");
+    function setTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem("theme", theme);
+    }
+    const light_dark = document.getElementById("light-dark");
+    light_dark.addEventListener("click", (e) => {
+        const currentTheme = document.documentElement.dataset.theme;
+        setTheme(currentTheme === "dark" ? "light" : "dark");
         if (e.target.tagName == "BUTTON") {
             const span = e.target.firstElementChild;
             if (span.textContent == "clear_day") {
@@ -118,5 +207,35 @@
             }
         }
     });
-</script>
 
+    const sales = document.getElementById("sales");
+    const new_button = document.getElementById("new");
+    const sales_carousel = document.getElementById("sales-carousel");
+    const new_carousel = document.getElementById("new-carousel");
+    sales.addEventListener("click", () => {
+        sales_carousel.classList.remove("hidden");
+        new_carousel.classList.add("hidden");
+    });
+    new_button.addEventListener("click", () => {
+        sales_carousel.classList.add("hidden");
+        new_carousel.classList.remove("hidden");
+    });
+
+    const cart = document.getElementById("cart");
+    const cart_overlay = document.getElementById("cart-overlay")
+    cart.addEventListener("click", () => {
+        cart_overlay.showModal();
+    })
+
+    const cart_close = document.getElementById("cart-close");
+    cart_close.addEventListener("click", () => {
+        cart_overlay.close();
+    })
+
+    const close_free_delivery = document.getElementById("close-free-delivery");
+    close_free_delivery.addEventListener("click", () => {
+        const free_delivery = document.querySelector(".free-delivery-over-4000");
+        free_delivery.style.display = "none";
+    });
+</script>
+{% block script %}{% endblock %}

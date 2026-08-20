@@ -1,0 +1,334 @@
+{% load i18n admin_urls static %}
+
+{% load i18n %}
+
+<div class="inline-group product-images-inline"
+     id="{{ inline_admin_formset.formset.prefix }}-group">
+
+    <fieldset class="module">
+
+        <h2>{% trans "Product images" %}</h2>
+
+        <div class="image-upload-area">
+
+            <label class="image-upload-button">
+                <span>＋ {% trans "Select images" %}</span>
+
+                <input
+                    type="file"
+                    name="{{ inline_admin_formset.formset.prefix }}-multiple_images"
+                    id="multi-image-upload"
+                    accept="image/*"
+                    multiple
+                >
+            </label>
+
+            <p class="image-upload-help">
+                {% trans "Select multiple images at once." %}
+            </p>
+
+        </div>
+
+
+        <div
+            id="selected-images"
+            class="selected-images"
+        ></div>
+
+
+        {{ inline_admin_formset.formset.management_form }}
+
+
+        <div id="existing-image-forms">
+
+            {% for inline_admin_form in inline_admin_formset %}
+
+                <div class="image-form-row">
+
+                    {% for hidden in inline_admin_form.hidden_fields %}
+                        {{ hidden }}
+                    {% endfor %}
+
+                    <div class="image-preview">
+
+                        {% if inline_admin_form.original.image %}
+                            <img
+                                src="{{ inline_admin_form.original.image.url }}"
+                                alt=""
+                            >
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="image-fields">
+
+                        <div>
+                            {{ inline_admin_form.form.image.errors }}
+
+                            {{ inline_admin_form.form.image }}
+
+                            {% if inline_admin_form.original.image %}
+                                <div class="current-file">
+                                    {{ inline_admin_form.original.image.name }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="order-field">
+
+                            <label>
+                                {{ inline_admin_form.form.order.label }}
+                            </label>
+
+                            {{ inline_admin_form.form.order }}
+
+                        </div>
+
+
+                        {% if inline_admin_form.form.DELETE %}
+
+                            <div class="delete-field">
+
+                                {{ inline_admin_form.form.DELETE }}
+
+                                <label>
+                                    {% trans "Delete" %}
+                                </label>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </fieldset>
+
+</div>
+
+<style>
+
+.product-images-inline .image-upload-area {
+    padding: 25px;
+    margin-bottom: 20px;
+
+    border: 2px dashed #aaa;
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+
+.product-images-inline .image-upload-button {
+    display: inline-flex;
+
+    padding: 10px 20px;
+
+    border-radius: 6px;
+
+    background: #417690;
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+
+.product-images-inline .image-upload-button:hover {
+    background: #30566c;
+}
+
+
+.product-images-inline #multi-image-upload {
+    display: none;
+}
+
+
+.product-images-inline .image-upload-help {
+    margin-top: 10px;
+    color: #777;
+}
+
+
+.product-images-inline .selected-images {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(120px, 1fr));
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.product-images-inline .selected-image {
+    position: relative;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    padding: 8px;
+
+    background: white;
+}
+
+
+.product-images-inline .selected-image img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    object-fit: contain;
+}
+
+
+.product-images-inline .selected-image-name {
+    margin-top: 5px;
+
+    font-size: 11px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+.product-images-inline .image-form-row {
+    display: grid;
+
+    grid-template-columns: 140px 1fr;
+
+    gap: 20px;
+
+    padding: 15px;
+    margin-bottom: 10px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    background: white;
+}
+
+
+.product-images-inline .image-preview {
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border: 1px solid #ddd;
+    border-radius: 5px;
+
+    background: #f5f5f5;
+}
+
+
+.product-images-inline .image-preview img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+.product-images-inline .image-fields {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+.product-images-inline .order-field {
+    width: 100px;
+}
+
+
+.product-images-inline .current-file {
+    margin-top: 5px;
+
+    color: #777;
+
+    font-size: 11px;
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+    const input = document.getElementById(
+        "multi-image-upload"
+    );
+
+    const previewContainer = document.getElementById(
+        "selected-images"
+    );
+
+
+    if (!input || !previewContainer) {
+        return;
+    }
+
+
+    input.addEventListener("change", function () {
+
+        previewContainer.innerHTML = "";
+
+
+        const files = Array.from(input.files);
+
+
+        files.forEach(function (file) {
+
+            const wrapper = document.createElement("div");
+
+            wrapper.className = "selected-image";
+
+
+            const img = document.createElement("img");
+
+            img.src = URL.createObjectURL(file);
+
+            img.alt = file.name;
+
+
+            const name = document.createElement("div");
+
+            name.className = "selected-image-name";
+
+            name.textContent = file.name;
+
+
+            wrapper.appendChild(img);
+
+            wrapper.appendChild(name);
+
+
+            previewContainer.appendChild(wrapper);
+
+        });
+
+    });
+
+})();
+
+</script>

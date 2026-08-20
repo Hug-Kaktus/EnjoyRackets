@@ -1,6 +1,8 @@
 main {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(1, 1fr);
+    padding-left: 0;
+    padding-right: 0;
 }
 
 main > div {
@@ -8,7 +10,105 @@ main > div {
     flex-direction: column;
 }
 
+.category a {
+    position: relative;
+    display: block;
+}
+
 .category > a > img {
-    width: 200px;
-    height: 200px;
+    display: block;
+    width: 100%;
+}
+
+.category h2 {
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    color: white;
+    border: 2px solid white;
+    border-radius: 1rem;
+}
+
+.category h2:hover {
+    background-color: white;
+    color: var(--black);
+}
+
+@media (max-width: 1024px) {
+    .category h2 {
+        font-size: 2rem;
+        padding: 1rem;
+        margin: 3rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .category h2 {
+        font-size: 4rem;
+        padding: 2rem;
+        margin: 5rem;
+    }
+}
+
+.animate-reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.animate-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.choose-your-sport {
+    text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+    .choose-your-sport {
+        padding-left: 3rem;
+        width: 100%;
+        font-size: 2rem;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+@media (min-width: 1024px) {
+    .choose-your-sport {
+        padding-left: 3rem;
+        width: 40%;
+        font-size: 2rem;
+    }
+}
+
+.choose-your-sport h3 {
+    font-size: 2.5rem;
+    margin-bottom: .5rem;
+}
+
+.choose-your-sport ul {
+    margin: 0;
+}
+
+.choose-your-sport li {
+    padding: 1rem 3rem 1rem 1rem;
+    text-transform: uppercase;
+    list-style-type: none;
+}
+
+.choose-your-sport a:hover {
+    text-decoration: none;
+}
+
+.choose-your-sport li:hover {
+    background-color: #eee;
+}
+
+[data-theme="dark"] .choose-your-sport li:hover {
+    background-color: #333;
 }

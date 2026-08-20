@@ -1,0 +1,72 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main > p {
+    width: 60%;
+    line-height: 1.5rem;
+    text-align: center;
+    border-bottom: 2px solid var(--blue);
+    padding: 0 1rem 0.5rem 1rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 767px) {
+    form {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1024px) {
+    form {
+        width: 70%;
+    }
+}
+
+@media (min-width: 1024px) {
+    form {
+        width: 30%;
+    }
+}
+
+form button {
+    padding: 0.5rem 1rem 0.5rem 1rem;
+    background-color: var(--body-background-color);
+    color: var(--body-font-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 2px solid var(--green);
+}
+
+form button:hover {
+    color: var(--body-background-color);
+    background-color: var(--green);
+}
+
+label {
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+}
+
+form input {
+    padding: 0.5rem 1rem 0.5rem 1rem;
+    border: 1px solid var(--body-font-color);
+    margin-bottom: 1rem;
+}
+
+textarea {
+    border: 1px solid var(--body-font-color);
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}

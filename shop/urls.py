@@ -12,8 +12,17 @@ urlpatterns = [
     path('account/reviews/<int:client_id>/', views.account.reviews, name='account_reviews'),
     path('account/watchlist/<int:client_id>/', views.account.watchlist, name='account_watchlist'),
 
-    path('category/<slug:slug>/', views.products.category, name='category'),
-    path('product/<slug:slug>/', views.products.product, name='product'),
+    path('information/payment-shipment/', views.information.payment_shipment, name='payment_shipment'),
+    path('information/partnership/', views.information.partnership, name='partnership'),
 
-    path('payment-shipment/', views.information.payment, name='payment_shipment'),
+    path(
+        "<path:category_path>/product/<slug:slug>/",
+        views.products.product,
+        name="product",
+    ),
+    path(
+        "<path:category_path>/",
+        views.products.category,
+        name="category",
+    ),
 ]
